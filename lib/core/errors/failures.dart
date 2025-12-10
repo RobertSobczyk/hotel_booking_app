@@ -4,28 +4,34 @@ import 'package:equatable/equatable.dart';
 abstract class Failure extends Equatable {
   final String message;
 
-  const Failure(this.message);
+  const Failure({required this.message});
 
   @override
-  List<Object> get props => [message];
+  List<Object?> get props => [message];
 }
 
 /// Failure for network-related errors
 class NetworkFailure extends Failure {
-  const NetworkFailure([super.message = 'Network error occurred']);
+  const NetworkFailure({required String message}) : super(message: message);
 }
 
 /// Failure for server-related errors
 class ServerFailure extends Failure {
-  const ServerFailure([super.message = 'Server error occurred']);
+  final int? statusCode;
+  
+  const ServerFailure({required String message, this.statusCode}) 
+      : super(message: message);
+
+  @override
+  List<Object?> get props => [message, statusCode];
 }
 
 /// Failure for cache-related errors
 class CacheFailure extends Failure {
-  const CacheFailure([super.message = 'Cache error occurred']);
+  const CacheFailure({required String message}) : super(message: message);
 }
 
 /// Failure for data parsing errors
 class ParsingFailure extends Failure {
-  const ParsingFailure([super.message = 'Data parsing error occurred']);
+  const ParsingFailure({required String message}) : super(message: message);
 }

@@ -1,15 +1,18 @@
 /// Custom exceptions for the app
 class ServerException implements Exception {
   final String message;
-  const ServerException([this.message = 'Server exception occurred']);
+  final int? statusCode;
+  
+  const ServerException({required this.message, this.statusCode});
 
   @override
-  String toString() => 'ServerException: $message';
+  String toString() => 'ServerException: $message${statusCode != null ? ' (Status: $statusCode)' : ''}';
 }
 
 class NetworkException implements Exception {
   final String message;
-  const NetworkException([this.message = 'Network exception occurred']);
+  
+  const NetworkException({required this.message});
 
   @override
   String toString() => 'NetworkException: $message';
@@ -17,7 +20,8 @@ class NetworkException implements Exception {
 
 class CacheException implements Exception {
   final String message;
-  const CacheException([this.message = 'Cache exception occurred']);
+  
+  const CacheException({required this.message});
 
   @override
   String toString() => 'CacheException: $message';
@@ -25,7 +29,8 @@ class CacheException implements Exception {
 
 class ParsingException implements Exception {
   final String message;
-  const ParsingException([this.message = 'Parsing exception occurred']);
+  
+  const ParsingException({required this.message});
 
   @override
   String toString() => 'ParsingException: $message';
