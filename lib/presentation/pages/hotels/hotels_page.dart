@@ -51,13 +51,15 @@ class HotelsView extends HookWidget {
     final favorites = useState<Set<String>>({});
 
     useEffect(() {
+      var disposed = false;
       getFavoritesUseCase().then((result) {
+        if (disposed) return;
         result.fold(
           (_) {},
           (ids) => favorites.value = ids.toSet(),
         );
       });
-      return null;
+      return () => disposed = true;
     }, []);
 
     return Scaffold(

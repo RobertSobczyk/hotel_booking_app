@@ -56,7 +56,9 @@ class FavoritesView extends HookWidget {
     final isLoadingHotels = useState(true);
 
     useEffect(() {
+      var disposed = false;
       getHotelsUseCase().then((result) {
+        if (disposed) return;
         result.fold(
           (_) => isLoadingHotels.value = false,
           (hotels) {
@@ -65,7 +67,7 @@ class FavoritesView extends HookWidget {
           },
         );
       });
-      return null;
+      return () => disposed = true;
     }, []);
 
     return Scaffold(
