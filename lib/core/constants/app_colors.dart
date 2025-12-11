@@ -35,4 +35,10 @@ class AppColors {
   static const Color error = Color(0xFFD32F2F);
   static const Color success = Color(0xFF4CAF50);
   static const Color warning = Color(0xFFFFA726);
+
+  // Aliases for common usage
+  static const Color appBarBackground = backgroundBrand;
+  static const Color buttonPrimary = buttonOrange;
+  static const Color ratingBadge = ratingGreen;
+  static const Color backgroundPrimary = background;
 }
